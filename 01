@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>อ่านให้หนูฟังนะ 📖</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8EE;
+    --yellow: #FFD166;
+    --orange: #FF9A5C;
+    --pink: #FF7BAC;
+    --blue: #5BC4E8;
+    --purple: #C39BD3;
+    --green: #7ED99F;
+    --red: #FF6B6B;
+    --dark: #3D2B1F;
+    --mid: #7A5C4A;
+    --light: #F5E6D3;
+    --shadow-soft: 0 8px 32px rgba(61,43,31,0.10);
+    --shadow-card: 0 6px 24px rgba(61,43,31,0.13);
+    --radius-big: 32px;
+    --radius-btn: 50px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Mitr', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== BACKGROUND DECO ===== */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255,209,102,0.18) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(255,123,172,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 10%, rgba(91,196,232,0.15) 0%, transparent 35%),
+      radial-gradient(circle at 20% 85%, rgba(126,217,159,0.13) 0%, transparent 35%);
+    pointer-events: none;
+  }
+
+  .stars-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    from { opacity: 0.2; transform: scale(1); }
+    to { opacity: 0.9; transform: scale(1.3); }
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,248,238,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 3px dashed rgba(255,154,92,0.35);
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  .logo {
+    font-size: 1.6rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--orange), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+  }
+  .logo span { font-size: 1.5rem; }
+
+  .nav-links {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .nav-btn {
+    background: none; border: none; font-family: 'Mitr', sans-serif;
+    font-size: 0.95rem; font-weight: 500; color: var(--mid);
+    cursor: pointer; padding: 8px 18px; border-radius: var(--radius-btn);
+    transition: all 0.22s ease;
+    text-decoration: none;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--yellow); color: var(--dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255,209,102,0.4);
+  }
+
+  .support-nav-btn {
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: white !important; font-weight: 600;
+    padding: 9px 22px; border-radius: var(--radius-btn);
+    box-shadow: 0 4px 14px rgba(255,123,172,0.35);
+    transition: all 0.22s;
+  }
+  .support-nav-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 20px rgba(255,123,172,0.45);
+    background: linear-gradient(135deg, var(--pink), var(--orange)) !important;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 72px 24px 48px;
+  }
+  .hero-emoji {
+    font-size: 5rem;
+    display: block; margin-bottom: 16px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-14px) rotate(3deg); }
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700; line-height: 1.2; margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--orange) 0%, var(--pink) 60%, var(--purple) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.15rem; color: var(--mid); max-width: 520px; margin: 0 auto 36px;
+    font-weight: 400; line-height: 1.7;
+  }
+
+  /* ===== CATEGORY TABS ===== */
+  .cat-tabs {
+    position: relative; z-index: 1;
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+    padding: 0 24px 40px;
+  }
+  .cat-tab {
+    display: flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: var(--radius-btn);
+    border: none; font-family: 'Mitr', sans-serif;
+    font-size: 1rem; font-weight: 600; cursor: pointer;
+    transition: all 0.25s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    position: relative; overflow: hidden;
+  }
+  .cat-tab::before {
+    content: ''; position: absolute; inset: 0;
+    background: white; opacity: 0; transition: opacity 0.2s;
+    border-radius: inherit;
+  }
+  .cat-tab:hover { transform: translateY(-4px) scale(1.05); }
+  .cat-tab:hover::before { opacity: 0.15; }
+  .cat-tab:active { transform: scale(0.97); }
+
+  .cat-tab.short   { background: linear-gradient(135deg, var(--yellow), var(--orange)); color: var(--dark); }
+  .cat-tab.long    { background: linear-gradient(135deg, var(--blue), #7BB8FF); color: white; }
+  .cat-tab.folk    { background: linear-gradient(135deg, var(--green), #4ECDC4); color: white; }
+  .cat-tab.other   { background: linear-gradient(135deg, var(--purple), var(--pink)); color: white; }
+  .cat-tab.all     { background: linear-gradient(135deg, #f5e6d3, #ffe0c8); color: var(--dark); border: 2.5px solid var(--orange); }
+
+  .cat-tab.active {
+    box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    transform: translateY(-5px) scale(1.06);
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 32px 24px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-icon {
+    font-size: 1.8rem;
+    background: white;
+    border-radius: 16px;
+    width: 54px; height: 54px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-soft);
+  }
+  .section-title {
+    font-size: 1.5rem; font-weight: 700; color: var(--dark);
+  }
+  .section-count {
+    margin-left: auto;
+    background: var(--light); border-radius: 20px;
+    padding: 5px 16px; font-size: 0.9rem; color: var(--mid);
+    font-weight: 500;
+  }
+
+  /* ===== STORY GRID ===== */
+  .stories-container {
+    position: relative; z-index: 1;
+    padding: 0 24px 60px;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state {
+    text-align: center; padding: 80px 24px;
+    grid-column: 1/-1;
+  }
+  .empty-state .big-emoji { font-size: 5rem; margin-bottom: 20px; display: block; }
+  .empty-state h3 { font-size: 1.4rem; color: var(--mid); margin-bottom: 10px; }
+  .empty-state p { color: #b0967e; font-size: 0.95rem; line-height: 1.6; }
+
+  /* ===== STORY CARD ===== */
+  .story-card {
+    background: white;
+    border-radius: var(--radius-big);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: all 0.28s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+    border: 2.5px solid transparent;
+    animation: cardIn 0.5s ease both;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .story-card:hover {
+    transform: translateY(-8px) rotate(-0.5deg);
+    box-shadow: 0 20px 48px rgba(61,43,31,0.18);
+    border-color: var(--yellow);
+  }
+  .story-card:active { transform: scale(0.97); }
+
+  .card-cover {
+    width: 100%; height: 180px;
+    object-fit: cover; display: block;
+  }
+  .card-cover-placeholder {
+    width: 100%; height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+  }
+  .card-body {
+    padding: 18px 20px 20px;
+  }
+  .card-badge {
+    display: inline-block;
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600; margin-bottom: 10px;
+  }
+  .badge-short  { background: #fff3cc; color: #b8810a; }
+  .badge-long   { background: #ddf0fa; color: #1a7faa; }
+  .badge-folk   { background: #d7f5e5; color: #1a7a4a; }
+  .badge-other  { background: #f0e2f7; color: #7a4a9a; }
+
+  .card-title {
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--dark); margin-bottom: 6px; line-height: 1.4;
+  }
+  .card-excerpt {
+    font-size: 0.85rem; color: var(--mid);
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+    line-height: 1.6;
+  }
+  .card-footer {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-top: 14px;
+  }
+  .card-age { font-size: 0.78rem; color: #c0a090; }
+  .read-btn {
+    background: linear-gradient(135deg, var(--orange), var(--pink));
+    color: white; border: none; border-radius: var(--radius-btn);
+    padding: 7px 18px; font-family: 'Mitr', sans-serif;
+    font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    transition: all 0.22s; box-shadow: 0 3px 10px rgba(255,123,172,0.3);
+  }
+  .read-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(255,123,172,0.45);
+  }
+
+  /* ===== SUPPORT SECTION ===== */
+  .support-section {
+    position: relative; z-index: 1;
+    max-width: 620px; margin: 0 auto 80px;
+    padding: 0 24px;
+  }
+  .support-card {
+    background: white;
+    border-radius: var(--radius-big);
+    padding: 44px 40px;
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    border: 3px dashed rgba(255,154,92,0.35);
+    position: relative; overflow: hidden;
+  }
+  .support-card::before {
+    content: '✨';
+    position: absolute; top: -10px; right: 20px;
+    font-size: 3rem; opacity: 0.15;
+  }
+  .support-card h2 {
+    font-size: 1.8rem; font-weight: 700; margin-bottom: 14px;
+    color: var(--dark);
+  }
+  .support-card p {
+    color: var(--mid); line-height: 1.75; margin-bottom: 28px;
+    font-size: 0.98rem;
+  }
+  .anon-note {
+    background: var(--light); border-radius: 18px;
+    padding: 16px 20px; margin-bottom: 28px; font-size: 0.88rem;
+    color: var(--mid); line-height: 1.6;
+    border-left: 4px solid var(--yellow);
+    text-align: left;
+  }
+  .anon-note strong { color: var(--dark); }
+  .support-methods {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px; margin-bottom: 28px;
+  }
+  .method-card {
+    background: var(--light); border-radius: 20px;
+    padding: 18px 14px; text-align: center;
+    transition: all 0.22s;
+  }
+  .method-card:hover { transform: translateY(-3px); background: var(--yellow); }
+  .method-icon { font-size: 2rem; margin-bottom: 8px; display: block; }
+  .method-name { font-weight: 600; font-size: 0.95rem; color: var(--dark); }
+  .method-desc { font-size: 0.78rem; color: var(--mid); margin-top: 3px; }
+
+  .donate-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--orange) 100%);
+    color: white; border: none; border-radius: var(--radius-btn);
+    padding: 16px 38px; font-family: 'Mitr', sans-serif;
+    font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(255,123,172,0.4);
+    transition: all 0.25s cubic-bezier(.34,1.56,.64,1);
+    text-decoration: none;
+  }
+  .donate-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 14px 36px rgba(255,123,172,0.5);
+  }
+
+  /* ===== MODAL READER ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(61,43,31,0.55); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal-box {
+    background: var(--cream); border-radius: var(--radius-big);
+    max-width: 740px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 32px 80px rgba(61,43,31,0.3);
+    transform: scale(0.9) translateY(30px); transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+    padding: 40px;
+    position: relative;
+  }
+  .modal-overlay.open .modal-box { transform: scale(1) translateY(0); }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: white; border: none; border-radius: 50%;
+    width: 40px; height: 40px; font-size: 1.2rem; cursor: pointer;
+    box-shadow: var(--shadow-soft); display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { transform: scale(1.15) rotate(90deg); background: var(--red); color: white; }
+  .modal-cover { width: 100%; max-height: 280px; object-fit: cover; border-radius: 20px; margin-bottom: 28px; }
+  .modal-badge { display: inline-block; padding: 5px 16px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px; }
+  .modal-title { font-size: 1.9rem; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+  .modal-meta { font-size: 0.88rem; color: var(--mid); margin-bottom: 24px; }
+  .modal-content {
+    font-size: 1.05rem; line-height: 2; color: #4a3525;
+    border-top: 2px dashed rgba(255,154,92,0.3);
+    padding-top: 24px;
+  }
+  .modal-content p { margin-bottom: 1.2em; }
+
+  /* ===== ADMIN PANEL ===== */
+  .admin-trigger {
+    position: fixed; bottom: 28px; right: 28px; z-index: 150;
+  }
+  .admin-fab {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--dark); color: white; border: none;
+    font-size: 1.4rem; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(61,43,31,0.35);
+    transition: all 0.25s; display: flex; align-items: center; justify-content: center;
+  }
+  .admin-fab:hover { transform: scale(1.12); background: var(--mid); }
+
+  .admin-panel {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .admin-panel.open { opacity: 1; pointer-events: all; }
+
+  .admin-box {
+    background: white; border-radius: var(--radius-big);
+    max-width: 640px; width: 100%;
+    max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+    transform: scale(0.88) translateY(40px); transition: all 0.38s cubic-bezier(.34,1.56,.64,1);
+    padding: 40px;
+  }
+  .admin-panel.open .admin-box { transform: scale(1) translateY(0); }
+
+  .admin-header {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+  }
+  .admin-logo {
+    width: 52px; height: 52px; background: var(--dark); border-radius: 18px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+  }
+  .admin-header h2 { font-size: 1.5rem; font-weight: 700; }
+  .admin-header p { font-size: 0.85rem; color: var(--mid); margin-top: 2px; }
+
+  /* Login */
+  .admin-login { display: block; }
+  .admin-main  { display: none; }
+
+  .form-group { margin-bottom: 20px; }
+  label {
+    display: block; font-weight: 600; font-size: 0.9rem;
+    margin-bottom: 7px; color: var(--dark);
+  }
+  input[type="text"], input[type="password"], textarea, select {
+    width: 100%; padding: 13px 18px;
+    border: 2.5px solid var(--light); border-radius: 18px;
+    font-family: 'Mitr', sans-serif; font-size: 0.95rem; color: var(--dark);
+    background: var(--cream); transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--orange); }
+  textarea { resize: vertical; min-height: 130px; }
+  select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M0 0l7 8 7-8' fill='none' stroke='%237A5C4A' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 18px center; }
+
+  .btn-primary {
+    width: 100%; padding: 15px; border: none; border-radius: var(--radius-btn);
+    background: linear-gradient(135deg, var(--orange), var(--pink));
+    color: white; font-family: 'Mitr', sans-serif; font-size: 1.05rem;
+    font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255,123,172,0.35);
+    transition: all 0.25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 30px rgba(255,123,172,0.45); }
+
+  .btn-secondary {
+    padding: 10px 22px; border: 2.5px solid var(--light); border-radius: var(--radius-btn);
+    background: none; color: var(--mid); font-family: 'Mitr', sans-serif;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+  .btn-danger {
+    padding: 8px 18px; border: none; border-radius: var(--radius-btn);
+    background: var(--red); color: white; font-family: 'Mitr', sans-serif;
+    font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-danger:hover { background: #e55555; transform: scale(1.05); }
+
+  .admin-close-btn {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--light); border: none; border-radius: 50%;
+    width: 38px; height: 38px; font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .admin-close-btn:hover { background: var(--red); color: white; transform: rotate(90deg); }
+
+  .admin-tabs {
+    display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 2px solid var(--light);
+    padding-bottom: 14px;
+  }
+  .admin-tab-btn {
+    padding: 8px 20px; border: none; border-radius: var(--radius-btn);
+    background: none; font-family: 'Mitr', sans-serif; font-size: 0.9rem;
+    font-weight: 600; cursor: pointer; color: var(--mid); transition: all 0.2s;
+  }
+  .admin-tab-btn.active { background: var(--dark); color: white; }
+
+  .admin-tab { display: none; }
+  .admin-tab.active { display: block; }
+
+  /* Story list in admin */
+  .admin-story-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; background: var(--cream); border-radius: 18px; margin-bottom: 10px;
+  }
+  .asi-cover {
+    width: 52px; height: 52px; border-radius: 12px; object-fit: cover;
+    background: var(--light); display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+  }
+  .asi-info { flex: 1; }
+  .asi-title { font-weight: 600; font-size: 0.95rem; color: var(--dark); }
+  .asi-cat   { font-size: 0.78rem; color: var(--mid); margin-top: 2px; }
+  .asi-actions { display: flex; gap: 8px; }
+
+  .success-msg {
+    background: #d7f5e5; border-radius: 14px; padding: 12px 18px;
+    color: #1a7a4a; font-weight: 600; font-size: 0.9rem; margin-bottom: 18px;
+    display: none;
+  }
+  .success-msg.show { display: block; }
+
+  /* image upload preview */
+  .img-preview-wrap {
+    margin-top: 10px; display: none;
+  }
+  .img-preview-wrap img {
+    width: 100%; max-height: 200px; object-fit: cover; border-radius: 16px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 36px 24px;
+    border-top: 2px dashed rgba(255,154,92,0.25);
+    color: var(--mid); font-size: 0.88rem; line-height: 1.8;
+  }
+  footer strong { color: var(--dark); }
+
+  /* ===== FLOATING DECOS ===== */
+  .deco-float {
+    position: fixed; pointer-events: none; z-index: 0;
+    animation: driftFloat var(--df, 8s) ease-in-out infinite alternate;
+    animation-delay: var(--dfd, 0s); font-size: var(--dfs, 2rem); opacity: 0.18;
+    user-select: none;
+  }
+  @keyframes driftFloat {
+    from { transform: translate(0, 0) rotate(0deg); }
+    to   { transform: translate(var(--dftx, 20px), var(--dfty, -20px)) rotate(var(--dfr, 10deg)); }
+  }
+
+  /* ===== PAGE VIEWS ===== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    nav { padding: 12px 16px; }
+    .admin-box, .modal-box { padding: 28px 22px; }
+    .support-methods { grid-template-columns: 1fr; }
+    .hero { padding: 48px 16px 32px; }
+    .cat-tabs { gap: 8px; }
+    .cat-tab { padding: 11px 18px; font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating Decorations -->
+<div class="stars-bg" id="starsContainer"></div>
+<div class="deco-float" style="top:15%;left:5%;--df:9s;--dftx:25px;--dfty:-20px;--dfr:15deg;--dfs:2.2rem;">🌙</div>
+<div class="deco-float" style="top:30%;right:4%;--df:7s;--dfd:1.5s;--dftx:-20px;--dfty:15px;--dfr:-12deg;--dfs:1.8rem;">⭐</div>
+<div class="deco-float" style="bottom:25%;left:3%;--df:11s;--dfd:0.8s;--dftx:18px;--dfty:-25px;--dfr:20deg;--dfs:2rem;">🌸</div>
+<div class="deco-float" style="bottom:40%;right:6%;--df:8s;--dfd:2s;--dftx:-15px;--dfty:20px;--dfr:-8deg;--dfs:1.6rem;">🍃</div>
+<div class="deco-float" style="top:60%;left:8%;--df:10s;--dfd:3s;--dftx:22px;--dfty:-18px;--dfr:25deg;--dfs:1.5rem;">🎈</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="logo" onclick="showPage('home')"><span>📖</span> อ่านให้หนูฟังนะ</a>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('home');setActive(this)">🏠 หน้าแรก</button>
+    <button class="nav-btn" onclick="showPage('stories');setActive(this);filterCat('all')">📚 นิทาน</button>
+    <button class="nav-btn support-nav-btn" onclick="showPage('support');setActive(this)">💛 สนับสนุน</button>
+  </div>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <!-- Hero -->
+  <div class="hero">
+    <span class="hero-emoji">📖</span>
+    <h1>อ่านให้หนูฟังนะ</h1>
+    <p>รวมนิทานน่ารักสำหรับเด็กและครอบครัว<br>เลือกนิทานที่ชื่นชอบแล้วเริ่มอ่านพร้อมกันเลย 🌟</p>
+    <button class="donate-btn" onclick="showPage('stories');filterCat('all')">
+      ✨ ดูนิทานทั้งหมด
+    </button>
+  </div>
+
+  <!-- Category highlights -->
+  <div class="cat-tabs">
+    <button class="cat-tab all active" onclick="showPage('stories');filterCat('all')">🌈 ทั้งหมด</button>
+    <button class="cat-tab short" onclick="showPage('stories');filterCat('short')">⚡ นิทานสั้น</button>
+    <button class="cat-tab long" onclick="showPage('stories');filterCat('long')">📜 นิทานยาว</button>
+    <button class="cat-tab folk" onclick="showPage('stories');filterCat('folk')">🏮 นิทานพื้นบ้าน</button>
+    <button class="cat-tab other" onclick="showPage('stories');filterCat('other')">🎭 อื่น ๆ</button>
+  </div>
+
+  <!-- Empty home teaser -->
+  <div class="stories-container">
+    <div class="empty-state">
+      <span class="big-emoji">🌙</span>
+      <h3>เร็ว ๆ นี้จะมีนิทานมาให้อ่านนะ!</h3>
+      <p>กลับมาใหม่เร็ว ๆ นี้<br>หรือกด <strong>สนับสนุน</strong> เพื่อช่วยให้แอดมินสร้างนิทานได้มากขึ้น 💛</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STORIES PAGE ===== -->
+<div class="page" id="page-stories">
+  <div class="hero" style="padding-bottom:24px;">
+    <h1 style="font-size:2.2rem;">📚 คลังนิทาน</h1>
+    <p>เลือกหมวดที่ชอบแล้วอ่านได้เลย!</p>
+  </div>
+
+  <div class="cat-tabs" id="storyFilterTabs">
+    <button class="cat-tab all active" onclick="filterCat('all');setTabActive(this)">🌈 ทั้งหมด</button>
+    <button class="cat-tab short" onclick="filterCat('short');setTabActive(this)">⚡ นิทานสั้น</button>
+    <button class="cat-tab long" onclick="filterCat('long');setTabActive(this)">📜 นิทานยาว</button>
+    <button class="cat-tab folk" onclick="filterCat('folk');setTabActive(this)">🏮 นิทานพื้นบ้าน</button>
+    <button class="cat-tab other" onclick="filterCat('other');setTabActive(this)">🎭 อื่น ๆ</button>
+  </div>
+
+  <div class="stories-container">
+    <div class="section-header" id="storySectionHeader">
+      <div class="section-icon">📖</div>
+      <div>
+        <div class="section-title" id="storySectionTitle">นิทานทั้งหมด</div>
+      </div>
+      <span class="section-count" id="storyCount">0 เรื่อง</span>
+    </div>
+    <div class="story-grid" id="storyGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUPPORT PAGE ===== -->
+<div class="page" id="page-support">
+  <div class="hero" style="padding-bottom:24px;">
+    <span class="hero-emoji">💛</span>
+    <h1 style="font-size:2.2rem;">สนับสนุนผู้สร้าง</h1>
+    <p>ขอบคุณที่แวะมาอ่านนิทานนะคะ<br>ถ้าชอบและอยากให้มีนิทานใหม่ ๆ เพิ่มขึ้นเรื่อย ๆ สามารถสนับสนุนได้เลย 🌸</p>
+  </div>
+
+  <div class="support-section">
+    <div class="support-card">
+      <h2>💛 ร่วมสนับสนุน</h2>
+      <p>
+        แอดมินทำทุกอย่างด้วยใจ ไม่ว่าจะเป็นการเขียนนิทาน วาดภาพ และดูแลเว็บไซต์
+        การสนับสนุนแม้เพียงเล็กน้อยช่วยให้สร้างเนื้อหาดี ๆ ต่อไปได้ค่ะ
+      </p>
+
+      <div class="anon-note">
+        🔒 <strong>อยากโดเนทแบบไม่เปิดเผยชื่อ?</strong><br><br>
+        ใช้ <strong>Ko-fi</strong> แล้วเลือก "Make this message private" หรือ "Donate anonymously"
+        ได้เลยค่ะ — ไม่ต้องสมัครบัญชีก็โดเนทได้!
+        <br><br>
+        หรือโอนผ่าน <strong>PromptPay</strong> โดยตรง — แอดมินจะไม่รู้ว่าใครโอน
+        (เห็นแค่ยอดโอน)
+      </div>
+
+      <div class="support-methods">
+        <div class="method-card">
+          <span class="method-icon">☕</span>
+          <div class="method-name">Ko-fi</div>
+          <div class="method-desc">ไม่ต้องสมัคร • รองรับ Anonymous</div>
+        </div>
+        <div class="method-card">
+          <span class="method-icon">📱</span>
+          <div class="method-name">PromptPay</div>
+          <div class="method-desc">โอนตรง • ไม่รู้ว่าใครโอน</div>
+        </div>
+        <div class="method-card">
+          <span class="method-icon">🎁</span>
+          <div class="method-name">Buy Me a Coffee</div>
+          <div class="method-desc">รองรับ Anonymous mode</div>
+        </div>
+        <div class="method-card">
+          <span class="method-icon">🇹🇭</span>
+          <div class="method-name">TipMe.in.th</div>
+          <div class="method-desc">แพลตฟอร์มไทย • โดเนทได้ง่าย</div>
+        </div>
+      </div>
+
+      <a href="#" class="donate-btn" id="donateLink" target="_blank">
+        ☕ สนับสนุนแอดมิน
+      </a>
+
+      <p style="font-size:0.8rem;color:#c0a090;margin-top:18px;">
+        ขอบคุณมากนะคะ ทุกการสนับสนุนมีความหมายเสมอ 🌸
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STORY READER MODAL ===== -->
+<div class="modal-overlay" id="readerModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('readerModal')">✕</button>
+    <img src="" alt="" class="modal-cover" id="modalCover" style="display:none">
+    <span class="modal-badge" id="modalBadge"></span>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="modal-meta" id="modalMeta"></p>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ===== ADMIN FAB ===== -->
+<div class="admin-trigger">
+  <button class="admin-fab" onclick="openAdmin()" title="แอดมิน">🔐</button>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-box" style="position:relative;">
+    <button class="admin-close-btn" onclick="closeAdmin()">✕</button>
+
+    <div class="admin-header">
+      <div class="admin-logo">🔐</div>
+      <div>
+        <h2>แอดมิน</h2>
+        <p>อ่านให้หนูฟังนะ</p>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="admin-login" id="adminLogin">
+      <div class="form-group">
+        <label>รหัสผ่านแอดมิน</label>
+        <input type="password" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div id="loginErr" style="color:var(--red);font-size:0.88rem;margin-bottom:14px;display:none;">รหัสผ่านไม่ถูกต้องค่ะ ลองใหม่อีกครั้ง</div>
+      <button class="btn-primary" onclick="doLogin()">🔓 เข้าสู่ระบบ</button>
+    </div>
+
+    <!-- MAIN ADMIN -->
+    <div class="admin-main" id="adminMain">
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" onclick="switchAdminTab('add',this)">➕ เพิ่มนิทาน</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('manage',this)">📋 จัดการนิทาน</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('settings',this)">⚙️ ตั้งค่า</button>
+      </div>
+
+      <!-- ADD STORY TAB -->
+      <div class="admin-tab active" id="tab-add">
+        <div class="success-msg" id="addSuccess">✅ เพิ่มนิทานสำเร็จแล้วค่ะ!</div>
+
+        <div class="form-group">
+          <label>ชื่อนิทาน *</label>
+          <input type="text" id="newTitle" placeholder="ชื่อนิทาน...">
+        </div>
+        <div class="form-group">
+          <label>หมวดหมู่ *</label>
+          <select id="newCat">
+            <option value="">— เลือกหมวดหมู่ —</option>
+            <option value="short">⚡ นิทานสั้น</option>
+            <option value="long">📜 นิทานยาว</option>
+            <option value="folk">🏮 นิทานพื้นบ้าน</option>
+            <option value="other">🎭 นิทานอื่น ๆ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>กลุ่มอายุที่เหมาะสม</label>
+          <input type="text" id="newAge" placeholder="เช่น 3-6 ปี, 6-10 ปี">
+        </div>
+        <div class="form-group">
+          <label>อัปโหลดรูปภาพปก (ถ้ามี)</label>
+          <input type="file" id="newImage" accept="image/*" onchange="previewImage(this)" style="padding:10px;">
+          <div class="img-preview-wrap" id="imgPreviewWrap">
+            <img id="imgPreview" src="" alt="ตัวอย่างรูป">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>อีโมจิสัญลักษณ์ (ใช้แทนรูปถ้าไม่มีรูป)</label>
+          <input type="text" id="newEmoji" placeholder="🐰 🐢 🦁 🌟 ..." maxlength="2">
+        </div>
+        <div class="form-group">
+          <label>เนื้อหานิทาน *</label>
+          <textarea id="newContent" placeholder="เขียนนิทานที่นี่...&#10;&#10;สามารถขึ้นย่อหน้าใหม่ได้ตามปกติ" rows="8"></textarea>
+        </div>
+        <button class="btn-primary" onclick="addStory()">✨ เพิ่มนิทาน</button>
+      </div>
+
+      <!-- MANAGE TAB -->
+      <div class="admin-tab" id="tab-manage">
+        <div id="adminStoryList">
+          <div style="text-align:center;padding:40px;color:var(--mid);">
+            <div style="font-size:3rem;margin-bottom:12px;">📭</div>
+            ยังไม่มีนิทานค่ะ เพิ่มได้จากแท็บ "เพิ่มนิทาน"
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div class="admin-tab" id="tab-settings">
+        <div class="form-group">
+          <label>ลิงก์โดเนท (Ko-fi, PromptPay QR ฯลฯ)</label>
+          <input type="text" id="setDonateLink" placeholder="https://ko-fi.com/yourname">
+        </div>
+        <div class="form-group">
+          <label>เปลี่ยนรหัสผ่านแอดมิน</label>
+          <input type="password" id="setNewPass" placeholder="รหัสผ่านใหม่...">
+        </div>
+        <button class="btn-primary" onclick="saveSettings()">💾 บันทึกการตั้งค่า</button>
+        <div style="margin-top:20px;">
+          <button class="btn-secondary" onclick="doLogout()">🚪 ออกจากระบบ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>อ่านให้หนูฟังนะ</strong> 📖<br>
+  สร้างด้วยความรักและความตั้งใจ 💛<br>
+  <span style="font-size:0.8rem;">© 2025 อ่านให้หนูฟังนะ • ขอสงวนลิขสิทธิ์เนื้อหาทั้งหมด</span>
+</footer>
+
+<script>
+/* ============================
+   DATA LAYER — localStorage
+   ============================ */
+function loadStories() {
+  try { return JSON.parse(localStorage.getItem('anrfn_stories') || '[]'); }
+  catch { return []; }
+}
+function saveStories(arr) {
+  localStorage.setItem('anrfn_stories', JSON.stringify(arr));
+}
+function loadSettings() {
+  try { return JSON.parse(localStorage.getItem('anrfn_settings') || '{"password":"admin1234","donateLink":"#"}'); }
+  catch { return { password: 'admin1234', donateLink: '#' }; }
+}
+function saveSettingsData(s) {
+  localStorage.setItem('anrfn_settings', JSON.stringify(s));
+}
+
+let stories = loadStories();
+let settings = loadSettings();
+let currentCat = 'all';
+
+/* ============================
+   STARS BACKGROUND
+   ============================ */
+(function generateStars() {
+  const c = document.getElementById('starsContainer');
+  const colors = ['#FFD166','#FF9A5C','#FF7BAC','#5BC4E8','#7ED99F','#C39BD3'];
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 7 + 3;
+    s.style.cssText = `
+      width:${sz}px;height:${sz}px;
+      top:${Math.random()*100}%;left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --d:${(Math.random()*3+2).toFixed(1)}s;
+      --delay:${(Math.random()*4).toFixed(1)}s;
+    `;
+    c.appendChild(s);
+  }
+})();
+
+/* ============================
+   PAGE NAVIGATION
+   ============================ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (id === 'stories') renderStories(currentCat);
+  if (id === 'support') {
+    document.getElementById('donateLink').href = settings.donateLink || '#';
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function setActive(btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ============================
+   CATEGORY FILTER
+   ============================ */
+const catInfo = {
+  all:   { icon: '📖', title: 'นิทานทั้งหมด', badge: '', badgeClass: '' },
+  short: { icon: '⚡', title: 'นิทานสั้น',   badge: 'สั้น',     badgeClass: 'badge-short' },
+  long:  { icon: '📜', title: 'นิทานยาว',    badge: 'ยาว',      badgeClass: 'badge-long'  },
+  folk:  { icon: '🏮', title: 'นิทานพื้นบ้าน',badge: 'พื้นบ้าน', badgeClass: 'badge-folk'  },
+  other: { icon: '🎭', title: 'นิทานอื่น ๆ', badge: 'อื่น ๆ',   badgeClass: 'badge-other' },
+};
+
+function filterCat(cat) {
+  currentCat = cat;
+  renderStories(cat);
+}
+function setTabActive(btn) {
+  document.querySelectorAll('#storyFilterTabs .cat-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function renderStories(cat) {
+  stories = loadStories();
+  const filtered = cat === 'all' ? stories : stories.filter(s => s.cat === cat);
+  const info = catInfo[cat] || catInfo.all;
+
+  document.getElementById('storySectionTitle').textContent = info.title;
+  document.getElementById('storySectionHeader').querySelector('.section-icon').textContent = info.icon;
+  document.getElementById('storyCount').textContent = filtered.length + ' เรื่อง';
+
+  const grid = document.getElementById('storyGrid');
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state">
+      <span class="big-emoji">🌙</span>
+      <h3>ยังไม่มีนิทานในหมวดนี้ค่ะ</h3>
+      <p>แอดมินกำลังทำอยู่ กลับมาใหม่เร็ว ๆ นี้นะคะ 🌸</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((s, i) => {
+    const ci = catInfo[s.cat] || catInfo.other;
+    const delay = (i * 0.07).toFixed(2) + 's';
+    const coverHtml = s.imageData
+      ? `<img src="${s.imageData}" alt="${s.title}" class="card-cover">`
+      : `<div class="card-cover-placeholder" style="background:linear-gradient(135deg,${catColors[s.cat]||'#fef3dc, #ffd9b0'})">${s.emoji || '📖'}</div>`;
+    const excerpt = s.content ? s.content.replace(/\n/g,' ').slice(0,80) + (s.content.length > 80 ? '...' : '') : '';
+    return `<div class="story-card" style="--delay:${delay}" onclick="openStory(${s.id})">
+      ${coverHtml}
+      <div class="card-body">
+        <span class="card-badge ${ci.badgeClass}">${ci.badge}</span>
+        <div class="card-title">${s.title}</div>
+        <div class="card-excerpt">${excerpt}</div>
+        <div class="card-footer">
+          <span class="card-age">${s.age ? '🎯 ' + s.age : ''}</span>
+          <button class="read-btn" onclick="event.stopPropagation();openStory(${s.id})">อ่านเลย →</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+const catColors = {
+  short: '#fff8cc, #ffd166',
+  long:  '#ddf0fa, #7bb8ff',
+  folk:  '#d7f5e5, #7ed99f',
+  other: '#f0e2f7, #c39bd3',
+};
+
+/* ============================
+   STORY READER
+   ============================ */
+function openStory(id) {
+  const s = loadStories().find(x => x.id === id);
+  if (!s) return;
+  const ci = catInfo[s.cat] || catInfo.other;
+  const cover = document.getElementById('modalCover');
+  if (s.imageData) { cover.src = s.imageData; cover.style.display = 'block'; }
+  else { cover.style.display = 'none'; }
+  const badge = document.getElementById('modalBadge');
+  badge.textContent = ci.badge;
+  badge.className = 'modal-badge ' + ci.badgeClass;
+  document.getElementById('modalTitle').textContent = s.title;
+  document.getElementById('modalMeta').textContent = (s.age ? '🎯 เหมาะสำหรับ ' + s.age : '');
+  document.getElementById('modalContent').innerHTML = s.content
+    ? s.content.split('\n').filter(l => l.trim()).map(l => `<p>${l}</p>`).join('')
+    : '<p>ยังไม่มีเนื้อหาค่ะ</p>';
+  openModal('readerModal');
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('readerModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('readerModal');
+});
+
+/* ============================
+   ADMIN
+   ============================ */
+function openAdmin() {
+  document.getElementById('adminPanel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('adminPass').value = '';
+  document.getElementById('loginErr').style.display = 'none';
+}
+function closeAdmin() {
+  document.getElementById('adminPanel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('adminPanel').addEventListener('click', function(e) {
+  if (e.target === this) closeAdmin();
+});
+
+function doLogin() {
+  const pass = document.getElementById('adminPass').value;
+  if (pass === (settings.password || 'admin1234')) {
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminMain').style.display = 'block';
+    document.getElementById('loginErr').style.display = 'none';
+    loadAdminStories();
+    document.getElementById('setDonateLink').value = settings.donateLink || '';
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+    document.getElementById('adminPass').value = '';
+    document.getElementById('adminPass').focus();
+  }
+}
+
+function doLogout() {
+  document.getElementById('adminLogin').style.display = 'block';
+  document.getElementById('adminMain').style.display = 'none';
+  closeAdmin();
+}
+
+function switchAdminTab(name, btn) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'manage') loadAdminStories();
+}
+
+let newImageData = null;
+function previewImage(input) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    newImageData = e.target.result;
+    document.getElementById('imgPreview').src = e.target.result;
+    document.getElementById('imgPreviewWrap').style.display = 'block';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function addStory() {
+  const title = document.getElementById('newTitle').value.trim();
+  const cat   = document.getElementById('newCat').value;
+  const age   = document.getElementById('newAge').value.trim();
+  const emoji = document.getElementById('newEmoji').value.trim() || '📖';
+  const content = document.getElementById('newContent').value.trim();
+  if (!title || !cat || !content) {
+    alert('กรุณากรอกชื่อนิทาน หมวดหมู่ และเนื้อหาด้วยนะคะ');
+    return;
+  }
+  const arr = loadStories();
+  const id = Date.now();
+  arr.unshift({ id, title, cat, age, emoji, content, imageData: newImageData, createdAt: new Date().toISOString() });
+  saveStories(arr);
+  stories = arr;
+  document.getElementById('newTitle').value = '';
+  document.getElementById('newCat').value = '';
+  document.getElementById('newAge').value = '';
+  document.getElementById('newEmoji').value = '';
+  document.getElementById('newContent').value = '';
+  document.getElementById('newImage').value = '';
+  document.getElementById('imgPreviewWrap').style.display = 'none';
+  newImageData = null;
+  const msg = document.getElementById('addSuccess');
+  msg.classList.add('show');
+  setTimeout(() => msg.classList.remove('show'), 3000);
+}
+
+function loadAdminStories() {
+  const arr = loadStories();
+  const el = document.getElementById('adminStoryList');
+  if (arr.length === 0) {
+    el.innerHTML = `<div style="text-align:center;padding:40px;color:var(--mid);">
+      <div style="font-size:3rem;margin-bottom:12px;">📭</div>ยังไม่มีนิทานค่ะ
+    </div>`;
+    return;
+  }
+  el.innerHTML = arr.map(s => {
+    const ci = catInfo[s.cat] || catInfo.other;
+    const coverEl = s.imageData
+      ? `<img src="${s.imageData}" class="asi-cover">`
+      : `<div class="asi-cover">${s.emoji || '📖'}</div>`;
+    return `<div class="admin-story-item">
+      ${coverEl}
+      <div class="asi-info">
+        <div class="asi-title">${s.title}</div>
+        <div class="asi-cat">${ci.icon} ${ci.title}${s.age ? ' • ' + s.age : ''}</div>
+      </div>
+      <div class="asi-actions">
+        <button class="btn-danger" onclick="deleteStory(${s.id})">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function deleteStory(id) {
+  if (!confirm('ลบนิทานเรื่องนี้ใช่ไหมคะ?')) return;
+  let arr = loadStories().filter(s => s.id !== id);
+  saveStories(arr);
+  stories = arr;
+  loadAdminStories();
+  renderStories(currentCat);
+}
+
+function saveSettings() {
+  const link = document.getElementById('setDonateLink').value.trim();
+  const newPass = document.getElementById('setNewPass').value.trim();
+  if (link) settings.donateLink = link;
+  if (newPass) settings.password = newPass;
+  saveSettingsData(settings);
+  document.getElementById('setNewPass').value = '';
+  alert('บันทึกการตั้งค่าแล้วค่ะ ✅');
+}
+
+/* ============================
+   INIT
+   ============================ */
+renderStories('all');
+document.getElementById('donateLink').href = settings.donateLink || '#';
+</script>
+</body>
+</html>
